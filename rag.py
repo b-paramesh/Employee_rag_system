@@ -14,8 +14,9 @@ def load_retriever():
     embeddings = HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     db = FAISS.load_local(
-        "employee_faiss",
+        os.path.join(base_dir, "employee_faiss"),
         embeddings,
         allow_dangerous_deserialization=True
     )

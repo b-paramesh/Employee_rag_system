@@ -1,0 +1,4 @@
+.env
+employee_faiss/
+__pycache__/
+*.pyc

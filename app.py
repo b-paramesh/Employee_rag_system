@@ -130,13 +130,7 @@ for msg in st.session_state.messages:
         <div class="assistant-bubble">{msg["content"]}</div>
         """, unsafe_allow_html=True)
 
-st.markdown("---")
-query = st.text_input(
-    "Type your question here...",
-    placeholder="e.g. What is the leave policy?",
-    label_visibility="collapsed",
-    key="user_input",
-)
+query = st.chat_input("Type your question here... e.g. What is the leave policy?")
 
 # Handle suggestion click
 if hasattr(st.session_state, "pending_question") and st.session_state.pending_question:
@@ -147,11 +141,6 @@ if hasattr(st.session_state, "pending_question") and st.session_state.pending_qu
 if query:
     st.session_state.messages.append({"role": "user", "content": query})
 
-    st.markdown(f"""
-    <div class="label-row label-user">🧑 You</div>
-    <div class="user-bubble">{query}</div>
-    """, unsafe_allow_html=True)
-
     with st.spinner("🔍 Searching handbook & generating answer..."):
         try:
             from rag import ask_question
@@ -160,11 +149,6 @@ if query:
             answer = f"❌ Error: {str(e)}"
 
     st.session_state.messages.append({"role": "assistant", "content": answer})
-
-    st.markdown(f"""
-    <div class="label-row label-assistant">🤖 Assistant</div>
-    <div class="assistant-bubble">{answer}</div>
-    """, unsafe_allow_html=True)
 
     st.rerun()
 
